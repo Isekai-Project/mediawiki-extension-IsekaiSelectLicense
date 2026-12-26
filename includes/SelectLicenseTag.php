@@ -1,18 +1,30 @@
 <?php
 namespace Isekai\SelectLicense;
 
+use MediaWiki\Hook\ParserFirstCallInitHook;
+use MediaWiki\Hook\ParserOptionsRegisterHook;
 use MediaWiki\Html\Html;
 use MediaWiki\Parser\Parser;
 use MediaWiki\Title\Title;
 use PPFrame;
 
-class SelectLicenseTag {
-    public static function onParserSetup(Parser &$parser) {
+class SelectLicenseTag implements ParserFirstCallInitHook, ParserOptionsRegisterHook {
+    /**
+     * @param \MediaWiki\Parser\Parser $parser
+     * @return bool
+     */
+    public function onParserFirstCallInit( $parser ) {
         $parser->setHook('license', self::class . '::licenseTag');
         return true;
     }
 
-    public static function onParserOptionsRegister(&$defaults, &$inCacheKey, &$lazyLoad) {
+    /**
+     * @param array &$defaults
+     * @param array &$inCacheKey
+     * @param array &$lazyLoad
+     * @return void
+     */
+    public function onParserOptionsRegister( &$defaults, &$inCacheKey, &$lazyLoad ) {
         $defaults['isekai-license'] = false;
         $inCacheKey['isekai-license'] = true;
     }

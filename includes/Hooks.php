@@ -2,11 +2,17 @@
 
 namespace Isekai\SelectLicense;
 
-use MediaWiki\Output\OutputPage;
+use MediaWiki\Hook\SkinCopyrightFooterHook;
+use MediaWiki\Output\Hook\OutputPageBeforeHTMLHook;
 use MediaWiki\Title\Title;
 
-class Hooks {
-    public static function onOutputPageBeforeHTML(OutputPage $out) {
+class Hooks implements OutputPageBeforeHTMLHook, SkinCopyrightFooterHook {
+    /**
+     * @param \MediaWiki\Output\OutputPage $out
+     * @param string &$text
+     * @return void
+     */
+    public function onOutputPageBeforeHTML( $out, &$text ) {
         global $wgIsekaiLicenses, $wgIsekaiCustomLicense, $wgRightsPage, $wgRightsUrl, $wgRightsText, $wgRightsIcon, $wgFooterIcons;
 
         $configs = $out->getJsConfigVars();
@@ -49,7 +55,14 @@ class Hooks {
         $out->addMeta('copyright', wfMessage('isekai-selectlicense-meta', $wgRightsText)->text());
     }
 
-    public static function onSkinCopyrightFooter(Title $title, $type, &$msg, &$link) {
+    /**
+     * @param \MediaWiki\Title\Title $title
+     * @param string $type
+     * @param string &$msg
+     * @param string &$link
+     * @return void
+     */
+    public function onSkinCopyrightFooter( $title, $type, &$msg, &$link ) {
         global $wgIsekaiCustomLicense;
         if ($type != 'history') {
             if ($wgIsekaiCustomLicense) {

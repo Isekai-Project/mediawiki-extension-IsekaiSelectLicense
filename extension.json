@@ -15,19 +15,19 @@
     "AutoloadNamespaces": {
         "Isekai\\SelectLicense\\": "includes/"
     },
+    "HookHandlers": {
+        "tag": {
+            "class": "Isekai\\SelectLicense\\SelectLicenseTag"
+        },
+        "main": {
+            "class": "Isekai\\SelectLicense\\Hooks"
+        }
+    },
     "Hooks": {
-        "ParserFirstCallInit": [
-            "Isekai\\SelectLicense\\SelectLicenseTag::onParserSetup"
-        ],
-        "ParserOptionsRegister": [
-            "Isekai\\SelectLicense\\SelectLicenseTag::onParserOptionsRegister"
-        ],
-        "OutputPageBeforeHTML": [
-            "Isekai\\SelectLicense\\Hooks::onOutputPageBeforeHTML"
-        ],
-        "SkinCopyrightFooter": [
-            "Isekai\\SelectLicense\\Hooks::onSkinCopyrightFooter"
-        ]
+        "ParserFirstCallInit": "tag",
+        "ParserOptionsRegister": "tag",
+        "OutputPageBeforeHTML": "main",
+        "SkinCopyrightFooter": "main"
     },
     "ResourceFileModulePaths": {
         "localBasePath": "modules",
